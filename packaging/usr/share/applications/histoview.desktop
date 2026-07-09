@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=HistoView
+Comment=Channel data visualization dashboard
+Exec=/opt/histoview/histoview-wrapper.sh
+Icon=histoview
+Terminal=false
+Type=Application
+Categories=Science;DataVisualization;
+StartupNotify=true
