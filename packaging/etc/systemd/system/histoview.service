@@ -1,0 +1,16 @@
+[Unit]
+Description=HistoView Dashboard
+Documentation=https://github.com/yourusername/histoview
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/histoview/histoview
+Restart=on-failure
+RestartSec=5
+AmbientCapabilities=
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

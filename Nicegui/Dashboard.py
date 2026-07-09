@@ -1,4 +1,3 @@
-import socket
 import io
 import zipfile
 import traceback
@@ -7,7 +6,7 @@ from typing import Dict, Optional
 
 import psycopg2
 import pandas as pd
-from nicegui import ui, app, run
+from nicegui import ui, run
 
 # Database queries
 CHANNEL_QUERY = "SELECT channel_id, name FROM channel ORDER BY name;"
@@ -648,30 +647,6 @@ class ChannelPlotterApp:
 # ---------------------------------------------------------------------------
 
 
-APP_PORT = 8081 # define once
-
-@app.on_startup
-async def on_startup():
-   
-
-    try:
-        hostname = socket.gethostname()
-        local_ip = socket.gethostbyname(hostname)
-
-    except Exception:
-        local_ip = '0.0.0.0'
-
-    
-    print("\n" + "=" * 50)
-    print("  HistoView Server Started!")
-    print("=" * 50)
-    print(f"  Local access   : http://127.0.0.1:{APP_PORT}")
-    print(f"  Network access : http://{local_ip}:{APP_PORT}")
-    print("=" * 50)
-    print("  Press Ctrl+C to stop the server")
-    print("=" * 50 + "\n")
-
-
 @ui.page('/')
 def main_page():
     plotter_app = ChannelPlotterApp()
@@ -681,8 +656,8 @@ def main_page():
 if __name__ in {"__main__", "__mp_main__"}:
     ui.run(
         title='HistoView',
-        port=APP_PORT,
-        host='0.0.0.0',
-        show=False,
+        port=0,
+        native=True,
+        window_size=(1400, 900),
         reload=False,
     )

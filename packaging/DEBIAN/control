@@ -1,0 +1,11 @@
+Package: histoview
+Version: 1.0.0
+Section: science
+Priority: optional
+Architecture: amd64
+Depends: libpq5, ca-certificates, libgtk-3-0, libwebkit2gtk-4.1-0, gir1.2-webkit2-4.1, python3-gi
+Maintainer: HistoView Team
+Description: HistoView - Channel data visualization dashboard
+ A real-time PostgreSQL data visualization dashboard built with NiceGUI.
+ Connects to a PostgreSQL database, queries channel sample data,
+ and displays interactive time-series plots in a native desktop window.

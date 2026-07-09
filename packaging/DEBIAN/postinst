@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+
+echo "HistoView has been installed."
+
+# Enable and start systemd service (user can opt out)
+if [ -x /bin/systemctl ]; then
+    systemctl daemon-reload > /dev/null 2>&1 || true
+    echo ""
+    echo "To run HistoView as a background service:"
+    echo "  sudo systemctl enable histoview"
+    echo "  sudo systemctl start histoview"
+    echo ""
+    echo "To launch the desktop app, find 'HistoView' in your applications menu."
+fi

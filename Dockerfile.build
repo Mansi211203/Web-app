@@ -1,0 +1,49 @@
+# Stage 1: Build the PyInstaller binary
+FROM python:3.11-bookworm AS builder
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    libpq-dev \
+    libffi-dev \
+    libgirepository1.0-dev \
+    libgtk-3-dev \
+    libwebkit2gtk-4.1-dev \
+    gir1.2-webkit2-4.1 \
+    python3-gi \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt pyinstaller
+
+COPY Nicegui/ Nicegui/
+COPY histoview.spec .
+
+RUN pyinstaller --clean histoview.spec
+
+# Stage 2: Package into .deb
+FROM debian:bookworm-slim AS packager
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    dpkg-dev \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build
+
+# Copy PyInstaller binary from stage 1
+COPY --from=builder /app/dist/histoview/histoview opt/histoview/histoview
+
+# Copy packaging metadata
+COPY packaging/ .
+
+# Fix permissions
+RUN chmod 755 DEBIAN/postinst DEBIAN/prerm opt/histoview/histoview-wrapper.sh
+
+# Build the .deb
+RUN dpkg-deb --build . /output/histoview_1.0.0_amd64.deb
+
+# Stage 3: Output only the .deb
+FROM scratch
+COPY --from=packager /output/histoview_1.0.0_amd64.deb /histoview_1.0.0_amd64.deb
